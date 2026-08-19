@@ -3,3 +3,4 @@ logs
 temp
 tmp.*
 tmp_*
+*.patch

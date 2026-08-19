@@ -13,7 +13,7 @@ $phone = trim($_POST['phone'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $message = trim($_POST['message'] ?? '');
 
-$phoneValid = $phone === '' || preg_match('/^[+1-9 ]+$/', $phone);
+$phoneValid = $phone === '' || preg_match('/^[+0-9 ]+$/', $phone);
 $emailValid = $email === '' || filter_var($email, FILTER_VALIDATE_EMAIL);
 
 if ($name === '' || $message === '' || ($phone === '' && $email === '') || !$phoneValid || !$emailValid) {

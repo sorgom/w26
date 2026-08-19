@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Karl Schlonz – Design & Entwicklung, Consulting seit 2000.">
-  <title>Karl Schlonz – Design & Entwicklung</title>
+  <meta name="description" content="Manfred Sorgo – Design & Entwicklung, Consulting seit 2000.">
+  <title>Manfred Sorgo – Design & Entwicklung</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Startseite">KS</a>
+    <a class="brand" href="#top" aria-label="Startseite">MS</a>
     <nav class="toolbar" aria-label="Seiteneinstellungen">
       <div class="segmented" aria-label="Sprache">
         <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true">DE</button>
@@ -24,15 +24,12 @@
 
   <main id="top">
     <section class="hero section-shell">
-      <p class="eyebrow" data-i18n="heroEyebrow">Design & Entwicklung</p>
-      <h1>Karl Schlonz</h1>
-      <p class="hero-copy" data-i18n="heroCopy">Technisches Design, Entwicklung und Consulting.</p>
-      <a class="text-link" href="#contact" data-i18n="contactLink">Kontakt aufnehmen →</a>
+      <h1>Manfred<br>Sorgo</h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">Design & Entwicklung</p>
     </section>
 
     <section class="section-shell split" id="consulting">
       <div>
-        <p class="section-index">01</p>
         <h2 data-i18n="consultingTitle">Consulting seit 2000</h2>
       </div>
       <div class="prose">
@@ -42,11 +39,8 @@
 
     <section class="section-shell" id="clients">
       <div class="section-heading">
-        <div>
-          <p class="section-index">02</p>
-          <h2 data-i18n="clientsTitle">Klienten</h2>
-        </div>
-        <p data-i18n="clientsIntro">Auswahl bisheriger Auftraggeber.</p>
+        <h2 data-i18n="clientsTitle">Klienten</h2>
+        <p data-i18n="clientsIntro">Auswahl</p>
       </div>
       <div class="logo-grid" aria-label="Klientenlogos">
         <figure class="logo-card"><img src="assets/logos/logo_alcatel.svg" alt="Alcatel"></figure>
@@ -59,19 +53,18 @@
 
     <section class="section-shell split" id="contact">
       <div>
-        <p class="section-index">03</p>
         <h2 data-i18n="contactTitle">Kontakt / Impressum</h2>
         <address class="address-block">
-          <span data-i18n="responsible">Inhaltlich verantwortlich</span><br>
-          Karl Schlonz<br>
-          <span data-i18n="designDev">Design & Entwicklung</span><br>
+          <span data-i18n="responsible">Inhaltlich verantwortlich</span><br><br>
+          Manfred Sorgo<br><br>
           Rykestraße 23<br>
-          10405 Berlin<br>
+          10405 Berlin<br><br>
           Fax +49 30 568 44 353
         </address>
       </div>
 
       <form class="contact-form" id="contactForm" action="sendmail.php" method="post" novalidate>
+        <h3 class="form-title" data-i18n="formTitle">Kontaktformular</h3>
         <div class="field">
           <label for="name" data-i18n="nameLabel">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
@@ -99,8 +92,8 @@
   </main>
 
   <footer class="site-footer section-shell">
-    <span>© <span id="year"></span> Karl Schlonz</span>
-    <a href="#top" data-i18n="toTop">Nach oben ↑</a>
+    <span>© <span id="year"></span> Manfred Sorgo</span>
+    <a class="to-top" href="#top" data-i18n-aria="toTop" aria-label="Nach oben" title="Nach oben"><span aria-hidden="true"></span></a>
   </footer>
 
   <dialog class="message-dialog" id="messageDialog">
