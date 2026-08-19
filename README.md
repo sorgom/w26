@@ -1,23 +1,20 @@
-# Homepage — Corrections Vol. 1
+# Homepage — Corrections Vol. 2
 
-The `site` directory contains the static website and the PHP mail handler.
+The `site` directory contains the website and the PHP mail handler.
 
-## Changes in Corrections Vol. 1
+This patch is intended to be applied **after Corrections Vol. 1**.
 
-- Reduced the difference between large and small text sizes.
-- Made the client tiles smaller with a light grey background.
-- On smartphones, client tiles are displayed two per row.
-- Light mode: white background, bottle-green headings, black body text.
-- Dark mode: black background, bottle-green headings, white body text.
-- Removed section numbers.
-- Removed the “Get in touch” link.
-- Updated the title section to “Manfred Sorgo / Design & Development”.
-- Removed the introductory technical-design sentence.
-- Changed the clients subtitle to “Selection”.
-- Updated the legal notice to Manfred Sorgo and the specified address and fax number.
-- Added the small heading “Contact form”.
-- Replaced the “Back to top” text link with a circular graphical button containing an upward-pointing triangle.
-- Updated phone-number validation to allow `+`, digits `0–9`, and spaces.
+## Changes in Corrections Vol. 2
+
+- Flattened the website file structure: all SVG logo files now live directly in `site/`.
+- Removed the manual dark/light theme switch.
+- Light or dark mode now follows the browser / operating-system preference through `prefers-color-scheme`.
+- Removed the circular `MS` link from the upper-left corner.
+- The round button in the lower-right corner now explicitly scrolls the page to the absolute top.
+- Updated telephone validation to the pattern `^\+?\d+(?: \d+)*$` in both JavaScript and PHP.
+- Added a responsive image area at the very top of the page.
+- The top image always fills the viewport width and remains at the top while the page is scrolled.
+- The browser can choose between `top_1000.jpg` and `top_2000.jpg` according to the required display resolution.
 
 ## Structure
 
@@ -27,9 +24,16 @@ site/
 ├── styles.css
 ├── app.js
 ├── sendmail.php
-└── assets/
-    └── logos/
+├── top_1000.jpg
+├── top_2000.jpg
+├── logo_alcatel.svg
+├── logo_siemens.svg
+├── logo_deutsche_boerse_group.svg
+├── logo_thales.svg
+└── logo_deutsche_bahn.svg
 ```
+
+The two `top_*.jpg` files are expected to already exist in `site/`, as specified in Corrections Vol. 2. They are referenced by this patch but are not included in the patch itself.
 
 ## Contact form
 
@@ -39,8 +43,10 @@ The contact form requires:
 - a message,
 - and at least a phone number or an email address.
 
-Phone numbers may contain `+`, digits `0–9`, and spaces. Email addresses are checked for a valid basic email format.
+Telephone numbers may start with an optional `+` and must otherwise consist of digit groups separated by single spaces, for example `+49 30 568 44 353`.
 
-`site/sendmail.php` still uses the email recipient from the original specification because Corrections Vol. 1 did not provide a replacement address.
+Email addresses are checked for a valid basic email format.
+
+`site/sendmail.php` still uses the email recipient from the original specification because no replacement recipient address has been provided.
 
 The web server must support PHP and have a working mail configuration for the contact form to send messages.

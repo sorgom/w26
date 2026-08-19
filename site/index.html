@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-theme="auto">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,20 +9,27 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="top-image-bar" id="top">
+    <img
+      src="top_1000.jpg"
+      srcset="top_1000.jpg 1000w, top_2000.jpg 2000w"
+      sizes="100vw"
+      alt=""
+      width="2000"
+      height="311"
+    >
+  </div>
+
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Startseite">MS</a>
     <nav class="toolbar" aria-label="Seiteneinstellungen">
       <div class="segmented" aria-label="Sprache">
         <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true">DE</button>
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Darstellung wechseln" title="Darstellung wechseln">
-        <span aria-hidden="true">◐</span>
-      </button>
     </nav>
   </header>
 
-  <main id="top">
+  <main>
     <section class="hero section-shell">
       <h1>Manfred<br>Sorgo</h1>
       <p class="hero-subtitle" data-i18n="heroSubtitle">Design & Entwicklung</p>
@@ -43,11 +50,11 @@
         <p data-i18n="clientsIntro">Auswahl</p>
       </div>
       <div class="logo-grid" aria-label="Klientenlogos">
-        <figure class="logo-card"><img src="assets/logos/logo_alcatel.svg" alt="Alcatel"></figure>
-        <figure class="logo-card"><img src="assets/logos/logo_siemens.svg" alt="Siemens"></figure>
-        <figure class="logo-card"><img src="assets/logos/logo_deutsche_boerse_group.svg" alt="Deutsche Börse Group"></figure>
-        <figure class="logo-card"><img src="assets/logos/logo_thales.svg" alt="Thales"></figure>
-        <figure class="logo-card"><img src="assets/logos/logo_deutsche_bahn.svg" alt="Deutsche Bahn"></figure>
+        <figure class="logo-card"><img src="logo_alcatel.svg" alt="Alcatel"></figure>
+        <figure class="logo-card"><img src="logo_siemens.svg" alt="Siemens"></figure>
+        <figure class="logo-card"><img src="logo_deutsche_boerse_group.svg" alt="Deutsche Börse Group"></figure>
+        <figure class="logo-card"><img src="logo_thales.svg" alt="Thales"></figure>
+        <figure class="logo-card"><img src="logo_deutsche_bahn.svg" alt="Deutsche Bahn"></figure>
       </div>
     </section>
 
@@ -72,7 +79,7 @@
         <div class="field-row">
           <div class="field">
             <label for="phone" data-i18n="phoneLabel">Telefon</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+49 30 123 45 67">
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+?\d+(?: \d+)*" placeholder="+49 30 123 45 67">
             <small class="error" id="phoneError"></small>
           </div>
           <div class="field">

@@ -7,7 +7,7 @@ const i18n = {
     contactTitle: 'Kontakt / Impressum', responsible: 'Inhaltlich verantwortlich', formTitle: 'Kontaktformular',
     nameLabel: 'Name', phoneLabel: 'Telefon', emailLabel: 'E-Mail', messageLabel: 'Nachricht', submit: 'Absenden',
     formNote: 'Erforderlich: Name, Nachricht und mindestens Telefon oder E-Mail.', toTop: 'Nach oben',
-    invalidPhone: 'Bitte nur +, Ziffern 0–9 und Leerzeichen verwenden.', invalidEmail: 'Bitte eine gültige E-Mail-Adresse eingeben.',
+    invalidPhone: 'Bitte eine Telefonnummer aus Ziffern verwenden; optional mit + am Anfang und einzelnen Leerzeichen zwischen Zifferngruppen.', invalidEmail: 'Bitte eine gültige E-Mail-Adresse eingeben.',
     sent: 'Nachricht wurde gesendet.', sendError: 'Sendefehler. Bitte versuchen Sie es später erneut.'
   },
   en: {
@@ -18,14 +18,13 @@ const i18n = {
     contactTitle: 'Contact / Legal notice', responsible: 'Responsible for content', formTitle: 'Contact form',
     nameLabel: 'Name', phoneLabel: 'Phone', emailLabel: 'Email', messageLabel: 'Message', submit: 'Send',
     formNote: 'Required: name, message and at least a phone number or email address.', toTop: 'Back to top',
-    invalidPhone: 'Please use only +, digits 0–9 and spaces.', invalidEmail: 'Please enter a valid email address.',
+    invalidPhone: 'Please enter digits, optionally starting with + and using single spaces between digit groups.', invalidEmail: 'Please enter a valid email address.',
     sent: 'Message sent successfully.', sendError: 'Sending failed. Please try again later.'
   }
 };
 
 let currentLang = localStorage.getItem('lang') || 'de';
 const root = document.documentElement;
-const themeToggle = document.getElementById('themeToggle');
 const form = document.getElementById('contactForm');
 const submitBtn = document.getElementById('submitBtn');
 const dialog = document.getElementById('messageDialog');
@@ -56,22 +55,12 @@ function applyLanguage(lang) {
 
 document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
 
-const savedTheme = localStorage.getItem('theme') || 'auto';
-root.dataset.theme = savedTheme;
-themeToggle.addEventListener('click', () => {
-  const current = root.dataset.theme;
-  const next = current === 'auto' ? 'light' : current === 'light' ? 'dark' : 'auto';
-  root.dataset.theme = next;
-  localStorage.setItem('theme', next);
-  themeToggle.title = `Theme: ${next}`;
-});
-
 function validateForm(showErrors = true) {
   const name = form.name.value.trim();
   const phone = form.phone.value.trim();
   const email = form.email.value.trim();
   const message = form.message.value.trim();
-  const phoneValid = !phone || /^[+0-9 ]+$/.test(phone);
+  const phoneValid = !phone || /^\+?\d+(?: \d+)*$/.test(phone);
   const emailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const contactPresent = Boolean(phone || email);
   submitBtn.disabled = !(name && message && contactPresent && phoneValid && emailValid);
@@ -104,5 +93,9 @@ form.addEventListener('submit', async (event) => {
 });
 
 document.getElementById('dialogClose').addEventListener('click', () => dialog.close());
+document.querySelector('.to-top').addEventListener('click', event => {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 document.getElementById('year').textContent = new Date().getFullYear();
 applyLanguage(currentLang);
