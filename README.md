@@ -1,20 +1,16 @@
-# Homepage — Corrections Vol. 2
+# Homepage — Corrections Vol. 3
 
 The `site` directory contains the website and the PHP mail handler.
 
-This patch is intended to be applied **after Corrections Vol. 1**.
+This patch is intended to be applied **after Corrections Vol. 2**.
 
-## Changes in Corrections Vol. 2
+## Changes in Corrections Vol. 3
 
-- Flattened the website file structure: all SVG logo files now live directly in `site/`.
-- Removed the manual dark/light theme switch.
-- Light or dark mode now follows the browser / operating-system preference through `prefers-color-scheme`.
-- Removed the circular `MS` link from the upper-left corner.
-- The round button in the lower-right corner now explicitly scrolls the page to the absolute top.
-- Updated telephone validation to the pattern `^\+?\d+(?: \d+)*$` in both JavaScript and PHP.
-- Added a responsive image area at the very top of the page.
-- The top image always fills the viewport width and remains at the top while the page is scrolled.
-- The browser can choose between `top_1000.jpg` and `top_2000.jpg` according to the required display resolution.
+- Slightly increased the smaller text sizes.
+- The “Manfred Sorgo” heading now stays on one line whenever the available browser width allows it.
+- Added a 2 px bottom edge below the sticky top image in the current page background color.
+- Adjusted the heading green toward a warmer, slightly more yellow landscape green (`#356b2f`) for evaluation.
+- In dark mode, primary text is now very light grey (`#eeeeee`) and muted text is light grey (`#dddddd`) instead of pure white.
 
 ## Structure
 
