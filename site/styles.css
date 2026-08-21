@@ -18,10 +18,11 @@
     --card: #ececea;
     --text: #BBB;
     --muted: #dddddd;
-    --line: #303030;
+    --line: #5a5a5a;
     /* --accent: #356b2f; */
     --accent-text: #ffffff;
   }
+  a.github-text-link { color: #9bc0ff; }
 }
 
 * { box-sizing: border-box; }
