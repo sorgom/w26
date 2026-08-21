@@ -2,7 +2,8 @@ const i18n = {
   de: {
     heroSubtitle: 'Design & Entwicklung',
     consultingTitle: 'Consulting seit 2000',
-    consultingText: 'Der ausführliche Inhalt für diesen Abschnitt wird noch erstellt.',
+    consultingText: '<p>25 Jahre Erfahrung in Applikations- und Testentwicklung, Spezifikation, Requirements Management, Projekt- und Teamarbeit.</p><p>Bahntechnologie, Web-Entwicklung, HS-Trading, SIL4, ETCS, UNISIG, C++, Python, Scripting, GitLab, visuelle Kommunikation.</p><p>KI-unterstützte Entwicklung, Github Copilot, Open AI, Anthropic.</p>',
+    githubLink: 'Besuchen Sie mich auf GtiHub',
     clientsTitle: 'Klienten', clientsIntro: 'Auswahl',
     contactTitle: 'Kontakt / Impressum', responsible: 'Inhaltlich verantwortlich', formTitle: 'Kontaktformular',
     nameLabel: 'Name', phoneLabel: 'Telefon', emailLabel: 'E-Mail', messageLabel: 'Nachricht', submit: 'Absenden',
@@ -13,7 +14,8 @@ const i18n = {
   en: {
     heroSubtitle: 'Design & Development',
     consultingTitle: 'Consulting since 2000',
-    consultingText: 'Detailed content for this section is still being prepared.',
+    consultingText: '<p>25 years of experience in application and test development, specification, requirements management, project and team work.</p><p>Railway technology, web development, HS trading, SIL4, ETCS, UNISIG, C++, Python, scripting, GitLab, visual communication.</p><p>AI-assisted development, Github Copilot, Open AI, Anthropic.</p>',
+    githubLink: 'Visit me on GitHub',
     clientsTitle: 'Clients', clientsIntro: 'Selection',
     contactTitle: 'Contact / Legal notice', responsible: 'Responsible for content', formTitle: 'Contact form',
     nameLabel: 'Name', phoneLabel: 'Phone', emailLabel: 'Email', messageLabel: 'Message', submit: 'Send',
@@ -34,6 +36,10 @@ function applyLanguage(lang) {
   currentLang = lang;
   root.lang = lang;
   localStorage.setItem('lang', lang);
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.dataset.i18nHtml;
+    if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+  });
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
     if (i18n[lang][key]) el.textContent = i18n[lang][key];

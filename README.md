@@ -43,6 +43,15 @@ Telephone numbers may start with an optional `+` and must otherwise consist of d
 
 Email addresses are checked for a valid basic email format.
 
-`site/sendmail.php` still uses the email recipient from the original specification because no replacement recipient address has been provided.
+`site/sendmail.php` sends contact-form messages to `web@sorgo.de`.
 
 The web server must support PHP and have a working mail configuration for the contact form to send messages.
+
+## Content update
+
+- Contact-form email recipient: `web@sorgo.de`.
+- Added `site/icon.svg` as the website icon.
+- Replaced the placeholder consulting copy with the supplied German content and an English translation.
+- Added logo tiles for GitHub Copilot, ChatGPT and Claude AI below the consulting text.
+- Added a GitHub profile tile linking to `https://github.com/sorgom`.
+- The new SVG files are expected directly in `site/`, consistent with the flattened asset structure.

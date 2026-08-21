@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Manfred Sorgo – Design & Entwicklung, Consulting seit 2000.">
   <title>Manfred Sorgo – Design & Entwicklung</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -39,8 +40,23 @@
       <div>
         <h2 data-i18n="consultingTitle">Consulting seit 2000</h2>
       </div>
-      <div class="prose">
-        <p data-i18n="consultingText">Der ausführliche Inhalt für diesen Abschnitt wird noch erstellt.</p>
+      <div class="prose consulting-content">
+        <div class="consulting-copy" data-i18n-html="consultingText">
+          <p>25 Jahre Erfahrung in Applikations- und Testentwicklung, Spezifikation, Requirements Management, Projekt- und Teamarbeit.</p>
+          <p>Bahntechnologie, Web-Entwicklung, HS-Trading, SIL4, ETCS, UNISIG, C++, Python, Scripting, GitLab, visuelle Kommunikation.</p>
+          <p>KI-unterstützte Entwicklung, Github Copilot, Open AI, Anthropic.</p>
+        </div>
+
+        <div class="technology-logo-grid" aria-label="KI-unterstützte Entwicklungswerkzeuge">
+          <figure class="logo-card technology-logo-card"><img src="logo_github_copilot.svg" alt="GitHub Copilot"></figure>
+          <figure class="logo-card technology-logo-card"><img src="logo_chatgpt.svg" alt="ChatGPT"></figure>
+          <figure class="logo-card technology-logo-card"><img src="logo_claude_ai.svg" alt="Claude AI"></figure>
+        </div>
+
+        <a class="github-card" href="https://github.com/sorgom" target="_blank" rel="noopener noreferrer">
+          <img src="logo_github.svg" alt="GitHub">
+          <span data-i18n="githubLink">Besuchen Sie mich auf GtiHub</span>
+        </a>
       </div>
     </section>
 

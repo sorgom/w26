@@ -27,7 +27,7 @@ $name = str_replace(["\r", "\n"], ' ', $name);
 $phone = str_replace(["\r", "\n"], ' ', $phone);
 $email = str_replace(["\r", "\n"], '', $email);
 
-$to = 'Karl.Schlonz@web.de';
+$to = 'web@sorgo.de';
 $subject = 'Kontaktanfrage über sorgo.de';
 $body = "Name: {$name}\nTelefon: {$phone}\nE-Mail: {$email}\n\nNachricht:\n{$message}\n";
 $headers = [
