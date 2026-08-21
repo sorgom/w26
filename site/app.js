@@ -3,7 +3,7 @@ const i18n = {
     heroSubtitle: 'Design & Entwicklung',
     consultingTitle: 'Consulting seit 2000',
     consultingText: '<p>25 Jahre Erfahrung in Applikations- und Testentwicklung, Spezifikation, Requirements Management, Projekt- und Teamarbeit.</p><p>Bahntechnologie, Web-Entwicklung, HS-Trading, SIL4, ETCS, UNISIG, C++, Python, Scripting, GitLab, visuelle Kommunikation.</p><p>KI-unterstützte Entwicklung, Github Copilot, Open AI, Anthropic.</p>',
-    githubLink: 'Besuchen Sie mich auf GtiHub',
+    githubLink: 'Besuchen Sie mich auf GitHub',
     clientsTitle: 'Klienten', clientsIntro: 'Auswahl',
     contactTitle: 'Kontakt / Impressum', responsible: 'Inhaltlich verantwortlich', formTitle: 'Kontaktformular',
     nameLabel: 'Name', phoneLabel: 'Telefon', emailLabel: 'E-Mail', messageLabel: 'Nachricht', submit: 'Absenden',
@@ -77,7 +77,20 @@ function validateForm(showErrors = true) {
   return !submitBtn.disabled;
 }
 
-form.addEventListener('input', () => validateForm(true));
+form.addEventListener('input', () => validateForm(false));
+['phone', 'email'].forEach(fieldName => {
+  const field = form[fieldName];
+  const error = document.getElementById(`${fieldName}Error`);
+  field.addEventListener('input', () => { error.textContent = ''; });
+  field.addEventListener('blur', () => {
+    validateForm(false);
+    const value = field.value.trim();
+    const valid = fieldName === 'phone'
+      ? (!value || /^\+?\d+(?: \d+)*$/.test(value))
+      : (!value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
+    error.textContent = valid ? '' : i18n[currentLang][fieldName === 'phone' ? 'invalidPhone' : 'invalidEmail'];
+  });
+});
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!validateForm(true)) return;
