@@ -1,3 +1,5 @@
+"use strict";
+
 const i18n = {
   de: {
     heroSubtitle: 'Design & Entwicklung',
